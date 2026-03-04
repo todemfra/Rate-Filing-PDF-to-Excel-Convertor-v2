@@ -1,0 +1,10 @@
+# ratefiling base configuration
+# All values here are the same as the built-in defaults in AppConfig.
+# Override any field to customise behaviour without changing code.
+
+ocr_mode: auto       # auto | on | off
+dpi: 300             # render DPI for page images sent to OCR (72-600)
+pages_subdir: pages
+tables_subdir: tables
+logs_subdir: logs
+max_pages: null      # null = no limit; set an integer to cap page processing
