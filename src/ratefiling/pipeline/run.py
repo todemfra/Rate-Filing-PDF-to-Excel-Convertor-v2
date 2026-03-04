@@ -148,8 +148,13 @@ def run_pipeline(
         config=config,
     )
 
-    # --- Stage 1: ingest (Week 1 placeholder — page count only) -------------
-    ingest_pdf(input_pdf=input_pdf, run_dir=run_dir, config=config)
+    # --- Stage 1: ingest — per-page text extraction + OCR dispatch ----------
+    try:
+        ingest_pdf(input_pdf=input_pdf, run_dir=run_dir, config=config, run_id=run_id)
+    except RuntimeError as exc:
+        # ingest already logged the root cause; record pipeline-level failure.
+        log.error("pipeline_stage_failed stage=ingest reason=%s", exc)
+        raise
 
     log.info("pipeline_complete run_dir=%s", run_dir)
     return run_dir

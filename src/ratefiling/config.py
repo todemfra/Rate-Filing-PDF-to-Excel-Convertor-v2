@@ -42,6 +42,12 @@ class AppConfig(BaseModel):
     max_pages: int | None = None
     """Process at most this many pages; None = no limit."""
 
+    min_text_chars_for_native: int = Field(default=50, ge=0)
+    """In auto OCR mode, pages with fewer native characters than this threshold
+    are treated as scanned and dispatched to Tesseract.  Raising this value
+    makes the pipeline more aggressive about OCR; lowering it trusts PyMuPDF
+    more.  0 = always trust native text regardless of length."""
+
 
 def load_config(path: Path | None = None) -> AppConfig:
     """Load AppConfig from a YAML file, falling back to defaults.
